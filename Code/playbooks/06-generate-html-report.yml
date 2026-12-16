@@ -1,0 +1,14 @@
+---
+- name: Generate HTML Compliance Report
+  hosts: linux_servers
+  gather_facts: yes
+
+  tasks:
+
+    - name: Generate HTML report
+      delegate_to: localhost
+      run_once: true
+
+      template:
+        src: ../templates/compliance.html.j2
+        dest: ../reports/compliance-report.html

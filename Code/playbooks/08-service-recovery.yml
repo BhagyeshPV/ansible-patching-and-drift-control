@@ -1,0 +1,25 @@
+---
+- name: Service Recovery Validation
+  hosts: linux_servers
+  become: yes
+
+  tasks:
+
+    - name: Ensure SSH running
+      service:
+        name: ssh
+        state: started
+
+    - name: Ensure Chrony running
+      service:
+        name: chrony
+        state: started
+
+    - name: Gather service facts
+      service_facts:
+
+    - name: Display service status
+      debug:
+        msg:
+          - "SSH={{ ansible_facts.services['ssh.service'].state }}"
+          - "Chrony={{ ansible_facts.services['chrony.service'].state }}"

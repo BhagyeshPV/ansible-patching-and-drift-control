@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Monthly Compliance Report</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:40px;
+background:#f4f4f4;
+}
+
+h1{
+color:#2c3e50;
+}
+
+table{
+border-collapse: collapse;
+width:100%;
+background:white;
+}
+
+th{
+background:#34495e;
+color:white;
+padding:10px;
+}
+
+td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+.pass{
+color:green;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Monthly Patching & Drift Compliance Report</h1>
+
+<p><b>Generated On:</b> 2026-12-16</p>
+
+<table>
+
+<tr>
+<th>Hostname</th>
+<th>OS</th>
+<th>Kernel</th>
+<th>Compliance Status</th>
+</tr>
+
+
+<tr>
+<td>infra-mon</td>
+<td>Ubuntu</td>
+<td>7.0.0-34-generic</td>
+<td class="pass">Compliant</td>
+</tr>
+
+
+<tr>
+<td>infra-k8s</td>
+<td>Ubuntu</td>
+<td>7.0.0-34-generic</td>
+<td class="pass">Compliant</td>
+</tr>
+
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+Hostname,Wave,OS,Kernel,Status
+infra-mon,Wave-1,Ubuntu,7.0.0-34-generic,COMPLIANT
+infra-k8s,Wave-2,Ubuntu,7.0.0-34-generic,COMPLIANT

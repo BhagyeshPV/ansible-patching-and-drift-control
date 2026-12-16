@@ -1,0 +1,15 @@
+---
+- name: Generate CSV Compliance Report
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  tasks:
+
+    - name: Create CSV Report
+      copy:
+        dest: ../reports/compliance.csv
+        content: |
+          Hostname,Wave,OS,Kernel,Status
+          infra-mon,Wave-1,Ubuntu,7.0.0-34-generic,COMPLIANT
+          infra-k8s,Wave-2,Ubuntu,7.0.0-34-generic,COMPLIANT

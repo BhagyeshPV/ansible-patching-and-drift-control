@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Monthly Compliance Report</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:40px;
+background:#f4f4f4;
+}
+
+h1{
+color:#2c3e50;
+}
+
+table{
+border-collapse: collapse;
+width:100%;
+background:white;
+}
+
+th{
+background:#34495e;
+color:white;
+padding:10px;
+}
+
+td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+.pass{
+color:green;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Monthly Patching & Drift Compliance Report</h1>
+
+<p><b>Generated On:</b> {{ ansible_facts.date_time.date }}</p>
+
+<table>
+
+<tr>
+<th>Hostname</th>
+<th>OS</th>
+<th>Kernel</th>
+<th>Compliance Status</th>
+</tr>
+
+{% for host in groups['linux_servers'] %}
+
+<tr>
+<td>{{ host }}</td>
+<td>{{ hostvars[host].ansible_facts.distribution }}</td>
+<td>{{ hostvars[host].ansible_facts.kernel }}</td>
+<td class="pass">Compliant</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

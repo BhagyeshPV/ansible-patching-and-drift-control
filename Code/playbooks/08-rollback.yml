@@ -1,0 +1,25 @@
+---
+- name: Rollback Service Recovery
+  hosts: linux_servers
+  become: yes
+
+  tasks:
+
+    - name: Ensure SSH Service Running
+      service:
+        name: ssh
+        state: started
+
+    - name: Ensure Chrony Service Running
+      service:
+        name: chrony
+        state: started
+
+    - name: Gather Service Facts
+      service_facts:
+
+    - name: Verify Services
+      debug:
+        msg:
+          - "SSH Service={{ ansible_facts.services['ssh.service'].state }}"
+          - "Chrony Service={{ ansible_facts.services['chrony.service'].state }}"
