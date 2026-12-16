@@ -1,0 +1,33 @@
+---
+- name: Configuration Drift Detection
+  hosts: linux_servers
+  become: yes
+
+  tasks:
+
+    - name: Gather package facts
+      package_facts:
+
+    - name: Verify UFW installed
+      assert:
+        that:
+          - "'ufw' in ansible_facts.packages"
+        fail_msg: "ufw missing"
+        success_msg: "ufw compliant"
+
+    - name: Gather service facts
+      service_facts:
+
+    - name: Verify SSH service
+      assert:
+        that:
+          - ansible_facts.services['ssh.service'].state == 'running'
+        fail_msg: "SSH service not running"
+        success_msg: "SSH service compliant"
+
+    - name: Verify NTP service
+      assert:
+        that:
+          - ansible_facts.services['chrony.service'].state == 'running'
+        fail_msg: "NTP service is not running"
+        success_msg: "Service running"
