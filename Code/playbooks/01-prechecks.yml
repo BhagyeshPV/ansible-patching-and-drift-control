@@ -1,0 +1,28 @@
+---
+- name: Infrastructure Prechecks
+  hosts: linux_servers
+  become: yes
+  gather_facts: yes
+
+  tasks:
+
+    - name: Verify connectivity
+      ping:
+
+    - name: Check uptime
+      command: uptime
+      changed_when: false
+      register: uptime_output
+
+    - name: Display uptime
+      debug:
+        var: uptime_output.stdout
+
+    - name: Check root filesystem usage
+      shell: df -h /
+      changed_when: false
+      register: disk_usage
+
+    - name: Display disk usage
+      debug:
+        var: disk_usage.stdout_lines
