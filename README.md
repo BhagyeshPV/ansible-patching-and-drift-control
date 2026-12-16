@@ -64,4 +64,12 @@ ansible-patching-and-drift-control
               └── validation
 
 ```
+## Compliance Standards
 
+The framework validates server compliance against the following baseline:
+
+- UFW installed
+- SSH service running
+- NTP (Chrony) service running
+
+Any deviation from these standards is reported as configuration drift.
