@@ -22,4 +22,23 @@
 ---
 
 ## 1. Business problem
+Monthly Patching & Configuration Drift Control using Ansible.
+Enterprise Linux environments often contain dozens or hundreds of servers that require regular operating system patching and continuous compliance monitoring.
+
+Traditionally, monthly patching activities are performed manually using spreadsheets, maintenance trackers, and engineer-driven validation processes. This approach creates several operational challenges:
+- Critical security patches may be missed.
+- Servers may be rebooted without proper approval or communication.
+- Environment configurations can drift from approved baselines.
+- Audit evidence collection becomes a manual and error-prone activity.
+- Compliance reporting requires significant engineering effort.
+
+The organisation requires a standardised and automated solution that can perform controlled patch deployment, validate system health, detect configuration drift, and generate machine-readable compliance reports.
+
+## 2. Objectives
+
+1. Build a patching playbook with pre-checks, staged waves and reboot control.
+2. Only reboot hosts that **need** a reboot, during the approved window.
+3. Verify service health after every patch wave; stop the cycle on failure.
+4. Build a **drift-detection** play using `--check` that reports without changing anything.
+5. Generate an HTML/CSV compliance report from Ansible facts.
 
