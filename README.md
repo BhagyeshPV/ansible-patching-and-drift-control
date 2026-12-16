@@ -18,7 +18,7 @@
 | **Level** | L2/L3 — Engineer |
 | **Role you play** | Platform/Infrastructure Automation Engineer owning the estate's patch and compliance cycle |
 | **Scope** | `Ansible-hands-on.md` — inventory, playbooks, roles, facts, `--check`, handlers, reporting |
-| **Refer**| [BASE IMAGE BUILD](https://github.com/BhagyeshPV/Enterprise-Base-Image/blob/main/01-BASE_IMAGE_BUILD.md) -> [PYTHON RUNTIME BUILD](https://github.com/BhagyeshPV/Enterprise-Base-Image/blob/main/02-PYTHON-RUNTIME.md) |
+| **Refer**| [PLAYBOOK](https://github.com/BhagyeshPV/ansible-patching-and-drift-control/tree/main/Code/playbooks), [REPORT](https://github.com/BhagyeshPV/ansible-patching-and-drift-control/tree/main/Code/reports) |
 ---
 
 ## 1. Business problem
