@@ -1,0 +1,38 @@
+---
+- name: Post Patch Validation
+  hosts: linux_servers
+  become: yes
+
+  tasks:
+
+    - name: Verify connectivity
+      ping:
+
+    - name: Gather service facts
+      service_facts:
+
+    - name: Validate SSH
+      assert:
+        that:
+          - ansible_facts.services['ssh.service'].state == 'running'
+        fail_msg: "SSH service failed"
+        success_msg: "SSH service healthy"
+
+    - name: Validate Chrony
+      assert:
+        that:
+          - ansible_facts.services['chrony.service'].state == 'running'
+        fail_msg: "Chrony service failed"
+        success_msg: "Chrony service healthy"
+
+    - name: Display kernel version
+      debug:
+        msg: "{{ ansible_facts['kernel'] }}"
+
+    - name: Show system information
+      debug:
+        msg:
+          - "Hostname: {{ inventory_hostname }}"
+          - "OS: {{ ansible_facts['distribution'] }}"
+          - "Version: {{ ansible_facts['distribution_version'] }}"
+          - "Kernel: {{ ansible_facts['kernel'] }}"
