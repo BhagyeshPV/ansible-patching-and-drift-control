@@ -42,3 +42,26 @@ The organisation requires a standardised and automated solution that can perform
 4. Build a **drift-detection** play using `--check` that reports without changing anything.
 5. Generate an HTML/CSV compliance report from Ansible facts.
 
+## 3. Framework Architecture
+```bash
+
+
+ansible-patching-and-drift-control
+      │
+      ├── LICENSE
+      ├── README.md
+      ├── Code
+          ├── screenshots
+          ├── templates
+          ├── docs
+          ├── inventories
+          ├── playbooks
+          ├── reports
+          ├── roles
+              ├── drift_detection
+              ├── patching
+              ├── reporting
+              └── validation
+
+```
+
